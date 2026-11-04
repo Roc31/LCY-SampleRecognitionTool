@@ -1,0 +1,22 @@
+{
+  "pack_id": "otarv-20261018-r1",
+  "source_version": "2026-10-15-参与规则校准",
+  "source_sha256": "e419ccbca414aff06868358c6f8417e1f6b7c5504ddefe1c6b536e8fa7296351",
+  "generated_at": "2026-10-17T18:46:51.387453+00:00",
+  "schema_version": "huizhou-visual-response-v2",
+  "prompt_version": "visual-v2-rva-20261018",
+  "pipeline_version": "3.0-roles",
+  "files": {
+    "dictionary.json": "38d7b4b3c5b56824280eb8e89c4f995b6efe2fc91cdf6fd04555789bf1d3f226",
+    "explanations.json": "c7cd23d28d56790cf1edcd395aade0244c511c30cdf94dd556ef884c2b6d2084",
+    "output.schema.json": "6bda3d0a8eb6485a42e8218fe5011ca9cba2ca2e5c4b1767e8bf75ece3f06df3",
+    "policy.json": "55b42e0130cdef071729e6e5ed1459040446fc3480c5504c7cb4fba4a524ce25",
+    "prompt.txt": "600fb032e1350910688239c9ab6e70f2eb7f2bd0b93c6d9c9ec26250f480be15",
+    "source_snapshot.json": "8bae19e1f7cf59b98337c984fa97e168b6f7083f05d44157cd369f163521c6f3"
+  },
+  "base_pack_id": "otarv-20261016-r2",
+  "base_pack_sha256": "6c0a2aff03c1c30fa589fced60aa3edbee46278fd91971176f3b6921adc5cd30",
+  "explanation_version": "rva-plain-20261018",
+  "explanation_sha256": "c7cd23d28d56790cf1edcd395aade0244c511c30cdf94dd556ef884c2b6d2084",
+  "change_scope": "57 A视觉定义与28 R/V通俗视觉释义；角色/Schema/政策保留"
+}

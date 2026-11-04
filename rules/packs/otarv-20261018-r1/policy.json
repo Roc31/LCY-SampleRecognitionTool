@@ -1,0 +1,26 @@
+{
+  "policy_version": "researcher-20261016-r1",
+  "compatible_t": {
+    "T31": "T30",
+    "T32": "T30",
+    "T33": "T30",
+    "T48": "T47",
+    "T49": "T47",
+    "T53": "T52",
+    "T54": "T52",
+    "T55": "T52",
+    "T67": "T66"
+  },
+  "compatibility_scope": "same instance; partial evidence never implies whole; T67→T66 retrieval compatibility",
+  "attribute_pool": "globally_open",
+  "role_pool": "soft_warning",
+  "unlisted_means_translation": false,
+  "boundary_scopes": [
+    "in_target",
+    "spanning",
+    "out_context"
+  ],
+  "outside_excluded_from_target_counts": true,
+  "r2_5": "continuous / interrupted_by_node / interrupted_by_gap",
+  "researcher_source": "本对话2026-10-16研究者提出并接受修正后授权实施；工作台不回写"
+}

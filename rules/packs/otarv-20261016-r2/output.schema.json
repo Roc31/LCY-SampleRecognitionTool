@@ -1,0 +1,449 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "huizhou-visual-response-v2",
+  "type": "object",
+  "properties": {
+    "sample_id": {
+      "type": "string"
+    },
+    "roi_notes": {
+      "type": "string"
+    },
+    "pair_check": {
+      "enum": [
+        "matched",
+        "uncertain",
+        "mismatch"
+      ]
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "instance_id": {
+            "type": "string"
+          },
+          "observed_name": {
+            "type": "string"
+          },
+          "primary_t_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "candidate_t_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "granularity": {
+            "enum": [
+              "single",
+              "collection",
+              "spatial_envelope"
+            ]
+          },
+          "boundary_scope": {
+            "enum": [
+              "in_target",
+              "spanning",
+              "out_context"
+            ]
+          },
+          "boundary_uncertain": {
+            "type": "boolean"
+          },
+          "extent_note": {
+            "type": "string"
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          },
+          "observation_status": {
+            "enum": [
+              "OBS",
+              "NV",
+              "UNK",
+              "NA"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "attributes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "a_id": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "observation_status": {
+                  "enum": [
+                    "OBS",
+                    "NV",
+                    "UNK",
+                    "NA"
+                  ]
+                },
+                "evidence": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "a_id",
+                "value",
+                "observation_status",
+                "evidence"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "collection": {
+            "type": "object",
+            "properties": {
+              "count": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "lower_bound": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "unit": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "string"
+              },
+              "member_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "count",
+              "lower_bound",
+              "unit",
+              "evidence",
+              "member_ids"
+            ],
+            "additionalProperties": false
+          },
+          "parent_instance_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "material_appearance_note": {
+            "type": "string"
+          },
+          "review_reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "instance_id",
+          "observed_name",
+          "primary_t_id",
+          "candidate_t_ids",
+          "granularity",
+          "boundary_scope",
+          "boundary_uncertain",
+          "extent_note",
+          "regions",
+          "observation_status",
+          "evidence",
+          "attributes",
+          "collection",
+          "parent_instance_id",
+          "material_appearance_note",
+          "review_reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "relation_instance_id": {
+            "type": "string"
+          },
+          "rv_id": {
+            "type": "string"
+          },
+          "branch": {
+            "type": "string"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role_id": {
+                  "type": "string"
+                },
+                "members": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "instance_id": {
+                        "type": "string"
+                      },
+                      "order": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 1
+                      },
+                      "evidence": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "instance_id",
+                      "order",
+                      "evidence"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "context_evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "evidence": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "role_id",
+                "members",
+                "context_evidence_ids",
+                "evidence"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "statement": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "observed",
+              "candidate"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "yes",
+                    "no",
+                    "uncertain"
+                  ]
+                },
+                "evidence": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "state",
+                "evidence"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "attributes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "a_id": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "observation_status": {
+                  "enum": [
+                    "OBS",
+                    "NV",
+                    "UNK",
+                    "NA"
+                  ]
+                },
+                "evidence": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "a_id",
+                "value",
+                "observation_status",
+                "evidence"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "review_reason": {
+            "type": "string"
+          },
+          "correspondences": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from_instance_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "to_instance_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "evidence": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "from_instance_ids",
+                "to_instance_ids",
+                "evidence"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "relation_instance_id",
+          "rv_id",
+          "branch",
+          "roles",
+          "statement",
+          "status",
+          "evidence",
+          "checks",
+          "attributes",
+          "review_reason",
+          "correspondences"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "context_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "evidence_id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "position": {
+            "type": "string"
+          },
+          "boundary_scope": {
+            "enum": [
+              "in_target",
+              "spanning",
+              "out_context"
+            ]
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          }
+        },
+        "required": [
+          "evidence_id",
+          "description",
+          "position",
+          "boundary_scope",
+          "regions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "sample_id",
+    "roi_notes",
+    "pair_check",
+    "objects",
+    "relations",
+    "context_evidence",
+    "issues"
+  ],
+  "additionalProperties": false
+}

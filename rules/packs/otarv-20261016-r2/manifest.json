@@ -1,0 +1,16 @@
+{
+  "pack_id": "otarv-20261016-r2",
+  "source_version": "2026-10-15-参与规则校准",
+  "source_sha256": "e419ccbca414aff06868358c6f8417e1f6b7c5504ddefe1c6b536e8fa7296351",
+  "generated_at": "2026-10-16T11:16:01.128732+00:00",
+  "schema_version": "huizhou-visual-response-v2",
+  "prompt_version": "visual-v2-r1",
+  "pipeline_version": "3.0-roles",
+  "files": {
+    "dictionary.json": "b3a8637cb774edc64f2d3fb4bdc3561f00e07be70355b96c7b49ebd2c5354d4b",
+    "output.schema.json": "6bda3d0a8eb6485a42e8218fe5011ca9cba2ca2e5c4b1767e8bf75ece3f06df3",
+    "policy.json": "55b42e0130cdef071729e6e5ed1459040446fc3480c5504c7cb4fba4a524ce25",
+    "prompt.txt": "90766600fdf6ef26ab3eeb9377f8289263fbbcedc8344ec5fba06d3b6d8e0c24",
+    "source_snapshot.json": "8bae19e1f7cf59b98337c984fa97e168b6f7083f05d44157cd369f163521c6f3"
+  }
+}

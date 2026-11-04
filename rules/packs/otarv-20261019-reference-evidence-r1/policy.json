@@ -1,0 +1,59 @@
+{
+  "policy_version": "reference-evidence-20261019-r1",
+  "compatible_t": {
+    "T31": "T30",
+    "T32": "T30",
+    "T33": "T30",
+    "T48": "T47",
+    "T49": "T47",
+    "T53": "T52",
+    "T54": "T52",
+    "T55": "T52",
+    "T67": "T66"
+  },
+  "compatibility_scope": "same instance; partial evidence never implies whole; T67→T66 retrieval compatibility",
+  "attribute_pool": "globally_open",
+  "role_pool": "soft_warning",
+  "unlisted_means_translation": false,
+  "boundary_scopes": [
+    "in_target",
+    "spanning",
+    "out_context"
+  ],
+  "outside_excluded_from_target_counts": true,
+  "r2_5": "continuous / interrupted_by_node / interrupted_by_gap",
+  "researcher_source": "2026-10-19研究者明确要求双模式、四项要素编辑与三项关系复核、6至12核心实例及反切碎约束",
+  "core_instance_budget": {
+    "min": 6,
+    "max": 12,
+    "on_violation": "attention_not_truncate"
+  },
+  "single_building_no_fragmentation": true,
+  "language_policy": {
+    "banned": [
+      "仿徽派",
+      "仿古",
+      "假古董",
+      "假徽派",
+      "伪徽派",
+      "正宗徽派",
+      "地道徽派",
+      "徽派味",
+      "符号堆砌",
+      "生搬硬套"
+    ],
+    "no_reference_names": [
+      "现代玻璃幕墙",
+      "现代钢构",
+      "现代金属框"
+    ],
+    "on_violation": "neutral_working_copy_keep_raw"
+  },
+  "human_review_ui": "compact-v4.1",
+  "anti_forced_reference": {
+    "same_name_is_not_evidence": true,
+    "unrelated_generic_objects": "omit_in_model_output",
+    "modern_relation_participants": "primary_t_id=null",
+    "automatic_historical_reclassification": false
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "pack_id": "otarv-20261019-compact-r1",
+  "parent_pack": "otarv-20261018-r1",
+  "source_version": "2026-10-19-T载体关联精简",
+  "source_sha256": "49bd44dbb05b348ff3a456ea7dba80a776307b67dc14b5087ebf9711ee539433",
+  "generated_at": "2026-10-19T07:33:58.844950+00:00",
+  "schema_version": "huizhou-visual-response-v2",
+  "prompt_version": "visual-compact-20261019-r1",
+  "pipeline_version": "4.0-compact",
+  "explanation_version": "plain-20261019-t-carrier",
+  "counts": {
+    "O": 18,
+    "T": 91,
+    "R": 18,
+    "V": 10,
+    "A": 58
+  },
+  "files": {
+    "dictionary.json": "d8a85da0e5cd10f6f1b875cbb81597cd629e1e6abb73a4f4370c4e3c43175b7c",
+    "explanations.json": "6c976fc7557d88d129dd6cf6df7cbf78d96a83a0912531f27d33e9ae957a3f1e",
+    "output.schema.json": "6bda3d0a8eb6485a42e8218fe5011ca9cba2ca2e5c4b1767e8bf75ece3f06df3",
+    "policy.json": "78e165181dd4690be9e9b72572c9b0f57cdfa97e7ec7542886a543b717f7e825",
+    "prompt.txt": "7ae656706bb67149712cd032d315eaec786a3df1ac24bf94e16719113fc5f206",
+    "source_snapshot.json": "97703348ed05563a4d1531c4da0b0834145443b464bd53b89e9eaa7b4ca2c54b"
+  }
+}

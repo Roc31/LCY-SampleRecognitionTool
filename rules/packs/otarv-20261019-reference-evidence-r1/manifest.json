@@ -1,0 +1,28 @@
+{
+  "pack_id": "otarv-20261019-reference-evidence-r1",
+  "parent_pack": "otarv-20261019-compact-r1",
+  "source_version": "2026-10-19-T载体关联精简",
+  "source_sha256": "49bd44dbb05b348ff3a456ea7dba80a776307b67dc14b5087ebf9711ee539433",
+  "generated_at": "2026-10-19T09:04:44.962156+00:00",
+  "schema_version": "huizhou-visual-response-v2",
+  "prompt_version": "visual-reference-evidence-20261019-r1",
+  "pipeline_version": "4.1-reference-evidence",
+  "explanation_version": "plain-20261019-t-carrier",
+  "counts": {
+    "O": 18,
+    "T": 91,
+    "R": 18,
+    "V": 10,
+    "A": 58
+  },
+  "files": {
+    "dictionary.json": "94cd1cf8bad0ea935ab33311ab78db6c54c6898f04c07e24fdf363d2b822ce62",
+    "explanations.json": "6c976fc7557d88d129dd6cf6df7cbf78d96a83a0912531f27d33e9ae957a3f1e",
+    "output.schema.json": "6bda3d0a8eb6485a42e8218fe5011ca9cba2ca2e5c4b1767e8bf75ece3f06df3",
+    "policy.json": "e3fd8299dc0e070e957561df8a1d538a74600dd253873e5d4b3aa9933014e5b1",
+    "prompt.txt": "eae11b001b535496d3472e6725c790549765c316f7b7ddd86ee46b9cd298939c",
+    "source_snapshot.json": "97703348ed05563a4d1531c4da0b0834145443b464bd53b89e9eaa7b4ca2c54b"
+  },
+  "parent_pack_sha256": "19532dfc82521964673c55abf68347481ae3cac46a52d6c37cac5219d64592b0",
+  "change_reason": "研究者要求：同名不等于传统转译；普通现代构件无贡献省略，有关系贡献保留现代开放归类。"
+}
