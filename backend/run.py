@@ -44,7 +44,7 @@ def main():
         assert (paths.frontend_dist()/'logo.png').is_file()
         from app.runner import AUTHORIZED_MODEL
         from app.review import HUMAN_RELATION_POLICY
-        result={'application_version':'4.3.4','human_relation_policy':HUMAN_RELATION_POLICY,'authorized_model':AUTHORIZED_MODEL,'normalizer_version':NORMALIZER_VERSION,'default_pipeline_mode':'single','null_text_normalization':True,'frozen':bool(getattr(sys,'frozen',False)),
+        result={'application_version':'4.3.8','human_relation_policy':HUMAN_RELATION_POLICY,'authorized_model':AUTHORIZED_MODEL,'normalizer_version':NORMALIZER_VERSION,'default_pipeline_mode':'single','null_text_normalization':True,'frozen':bool(getattr(sys,'frozen',False)),
           'logo_present':True,
           'progress_gate_locked':not authorized(None),
           'explanation_version':help_data['version'],'explanation_sha256':help_data['sha256'],'explanations':90,'nonempty_A_definitions':58,

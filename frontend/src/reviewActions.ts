@@ -53,7 +53,16 @@ export function toggleRequiredObject(id: string) {
   });
 }
 
-export function objectLabel(o:WorkObject){const dict=useStore.getState().dictionary;return o.primary_t_id?`${dict?.types.find(t=>t.id===o.primary_t_id)?.name||o.primary_t_id} ${o.primary_t_id}`:'现代/非传统要素'}
+export function candidateTypeIds(o: Pick<WorkObject, 'candidate_t_ids' | 'primary_t_id'>): string[] {
+  return [...new Set(o.candidate_t_ids ?? [])].filter(id => id !== o.primary_t_id);
+}
+
+export function objectLabel(o: WorkObject): string {
+  const term = useStore.getState().dictionary?.types.find(t => t.id === o.primary_t_id);
+  const primary = o.primary_t_id ? [term?.name, o.primary_t_id].filter(Boolean).join(' ') : '现代/非传统要素';
+  const candidates = candidateTypeIds(o);
+  return candidates.length ? `${primary} (+${candidates.join(', ')})` : primary;
+}
 export function relationSentence(r:WorkRelation,doc:ReviewItems){const names=r.roles.map(s=>s.members.map(m=>neutralName(doc.objects.find(o=>o.instance_id===m.instance_id)?.observed_name||'未命名要素')).join('、')||(s.context_evidence_ids.map(id=>neutralName(doc.context_evidence.find(e=>e.evidence_id===id)?.description||'画面说明')).join('、')||'未选要素')),a=names[0],b=names[1];const clauses:Record<string,string>={
  'V1-1':`${a}作留白底${r.roles[1]?.members.length?`，${b}作点缀`:''}`,'V1-2':`${a}形成深色勾边`,'V1-3':`${a}与${b}形成疏密繁简对比`,
  'V3-1':`${a}与后方${b}形成背景映衬`,'V3-4':`${a}部分遮挡${b}`,'R2-1':`${a}呈高低错叠与前后层叠`,'R2-2':`${a}与${b}形成山墙屋面交接`,
@@ -87,27 +96,30 @@ export function copySelectedElement():boolean{
  const s=useStore.getState(),source=s.workDoc?.objects.find(o=>o.instance_id===s.selectedInstanceId&&!o.deleted);
  if(s.appMode!=='review'||s.cardsTab!=='objects'||s.openingSample||!s.currentSampleId||!source?.regions.length)return false;
  elementClipboard={sampleId:s.currentSampleId,source:structuredClone(source),token:'LCY要素:'+crypto.randomUUID()};
- s.toast('要素已复制，按 Ctrl+V 粘贴');return true;
+ s.toast('要素已复制，可在当前或其他样本按 Ctrl+V 粘贴');return true;
 }
-function insertElementCopy(source:WorkObject):boolean{
+function insertElementCopy(source:WorkObject, sourceSampleId:string):boolean{
  const s=useStore.getState();
- if(!s.workDoc||s.openingSample||s.appMode!=='review')return false;
+ if(!s.workDoc||!s.currentSampleId||s.openingSample||s.appMode!=='review')return false;
  const id='human_copy_'+crypto.randomUUID();
  let copy:WorkObject;
  try{copy=makeObjectCopy(source,s.workDoc.objects,id);}catch(e){s.toast((e as Error).message,'error');return false;}
- s.mutateDoc(d=>d.objects.push(copy),{op:'add',target:id,field:'object',before:null,after:{copied_from:source.instance_id,object:copy},reason:'人工复制要素及其归类和属性'});
+ s.mutateDoc(d => d.objects.push(copy), {
+   op: 'add', target: id, field: 'object', before: null,
+   after: {copied_from: source.instance_id, copied_from_sample_id: sourceSampleId, object: copy},
+   reason: sourceSampleId === s.currentSampleId ? '人工复制要素' : '人工跨样本粘贴要素',
+ });
  if(!useStore.getState().workDoc?.objects.some(o=>o.instance_id===id))return false;
  s.setSelectedInstance(id);s.setToolMode('select');return true;
 }
 export function duplicateElement(id:string):boolean{
  const s=useStore.getState(),source=s.workDoc?.objects.find(o=>o.instance_id===id&&!o.deleted);
- return !!source&&insertElementCopy(source);
+ return !!source && !!s.currentSampleId && insertElementCopy(source, s.currentSampleId);
 }
 export function pasteElement(token?:string):boolean{
  const s=useStore.getState();if(!elementClipboard||s.appMode!=='review'||s.openingSample)return false;
  if(token!==undefined&&token!==elementClipboard.token)return false;
- if(s.currentSampleId!==elementClipboard.sampleId){s.toast('请在复制要素的原样本中粘贴');return true;}
- return insertElementCopy(elementClipboard.source);
+ return insertElementCopy(elementClipboard.source, elementClipboard.sampleId);
 }
 
 export function setRoleMember(relationId:string,roleId:string,instanceId:string,include:boolean){

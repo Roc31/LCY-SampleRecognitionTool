@@ -196,6 +196,7 @@ interface StoreState {
 
 let toastSeq = 1;
 let openingTicket=0;
+let sampleSnapshotTicket=0;
 
 function changesLockedItems(before: ReviewItems, after: ReviewItems, objectIds: Set<string>, relationIds: Set<string>): boolean {
   return [...objectIds].some(id => JSON.stringify(before.objects.find(o => o.instance_id === id)) !==
@@ -324,8 +325,10 @@ export const useStore = create<StoreState>((set, get) => ({
 
   restoreSession: async () => {
     try {
+      const ticket = ++sampleSnapshotTicket;
       let r = await api.getSavedPairs();
       if (r.pairs.length === 0 && r.errors.length === 0) r = await api.scanPairs();
+      if (ticket !== sampleSnapshotTicket) return;
       set({ samples: r.pairs, pairErrors: r.errors, totalPairs: r.total_pairs, reviewer: get().configForm?.reviewer ?? "" });
       const batches = await api.getReviewBatches();
       set({ reviewBatches: batches.items, activeBatchId: batches.active_batch_id });
@@ -379,7 +382,9 @@ export const useStore = create<StoreState>((set, get) => ({
     set({ scanning: true });
     try {
       if (get().configForm) await api.saveConfig(get().configForm!);
+      const ticket = ++sampleSnapshotTicket;
       const r = await api.scanPairs();
+      if (ticket !== sampleSnapshotTicket) return;
       set({ samples: r.pairs, pairErrors: r.errors, totalPairs: r.total_pairs });
       const batch = get().reviewBatches.find(b => b.batch_id === get().activeBatchId);
       if (!get().currentSampleId && r.pairs[0]) await get().openSample(batch?.sample_ids[0] ?? r.pairs[0].sample_id);
@@ -694,6 +699,11 @@ export const useStore = create<StoreState>((set, get) => ({
         review_mode:"compact-v4",
         review_pack_id:s.project?.dictionary.version,
       });
+      // Successful writes invalidate older list reads before updating visible counts.
+      ++sampleSnapshotTicket;
+      set(state => ({samples: state.samples.map(p => p.sample_id === s.currentSampleId
+        ? {...p, review_stage: review.review_stage} : p)}));
+      void get().scanQuiet();
       const changedDuringSave = get().workDoc !== s.workDoc || get().sampleStatus !== s.sampleStatus || get().statusReason !== s.statusReason;
       if (changedDuringSave) {
         set({revision: review.revision, detail: s.detail ? {...s.detail, review} : s.detail});
@@ -703,7 +713,6 @@ export const useStore = create<StoreState>((set, get) => ({
       set({
         revision: review.revision,
         ...(secondReview?{workDoc:review.items}:{}),
-        samples:get().samples.map(p=>p.sample_id===s.currentSampleId?{...p,review_stage:review.review_stage}:p),
         dirty: false,
         pendingChanges: [],
         undoStack: draft ? get().undoStack : [],
@@ -711,7 +720,6 @@ export const useStore = create<StoreState>((set, get) => ({
         detail: s.detail ? { ...s.detail, review, run_state: !review.draft && ["confirmed", "modified_confirmed"].includes(review.sample_review_status) ? "reviewed" : "done" } : s.detail,
       });
       if (!silent) get().toast(draft ? "草稿已保存" : "复核已保存", "success");
-      void get().scanQuiet();
       return true;
     } catch (e) {
       const err = e as ApiError;
@@ -864,7 +872,9 @@ export const useStore = create<StoreState>((set, get) => ({
   // 内部：不弹 toast 的扫描状态刷新
   scanQuiet: async () => {
     try {
+      const ticket = ++sampleSnapshotTicket;
       const r = await api.getSavedPairs();
+      if (ticket !== sampleSnapshotTicket) return;
       set({ samples: r.pairs, pairErrors: r.errors, totalPairs: r.total_pairs });
     } catch {
       /* 忽略 */

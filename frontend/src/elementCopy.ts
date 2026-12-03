@@ -38,11 +38,12 @@ export function makeObjectCopy(source:WorkObject,objects:WorkObject[],id:string)
   const names=new Set(objects.filter(o=>!o.deleted).map(o=>o.observed_name));
   do{copy.observed_name=`${base}（副本${serial===1?'':serial}）`;serial++;}while(names.has(copy.observed_name));
   copy.primary_t_id=source.primary_t_id;
-  copy.candidate_t_ids=[...source.candidate_t_ids];
+  copy.candidate_t_ids=[...(source.candidate_t_ids ?? [])];
   copy.boundary_scope=source.boundary_scope;
   copy.boundary_uncertain=source.boundary_uncertain;
   copy.observation_status=source.observation_status;
   copy.material_appearance_note=source.material_appearance_note;
+  copy.extent_note=source.extent_note ?? '';
   copy.regions=offsetCopyRegions(source.regions,objects);
   copy.attributes=source.attributes.filter(a=>a.item_review_status!=='rejected').map(a=>({
     ...structuredClone(a),evidence:'',item_review_status:'pending',

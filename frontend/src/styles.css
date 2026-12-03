@@ -67,3 +67,56 @@
 .review-notes-export {width: 100%;}
 .review-notes-export > button {width: 100%; white-space: normal;}
 .review-notes-export code {overflow-wrap: anywhere;}
+
+.name-tooltip {
+  position: fixed;
+  z-index: 250;
+  width: max-content;
+  max-width: min(400px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: hidden;
+  padding: 10px 13px;
+  border: 1px solid #d7e2dc;
+  border-radius: 8px;
+  background: #fff;
+  color: #20372f;
+  box-shadow: 0 5px 20px #20372f20;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.review-layout {
+  grid-template-columns: 300px minmax(480px, 1fr) 760px;
+  min-width: 1540px;
+}
+.record-select > .record-title-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.record-title-text > strong,
+.record-title-text > .record-inline-name {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.sample-navigation-list button .sample-title {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.sample-title > span {
+  display: block;
+  margin-top: 2px;
+}
